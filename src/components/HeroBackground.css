@@ -1,0 +1,57 @@
+/* Selected Option 02 artwork. Only the homepage hero receives this background. */
+.site .home-hero {
+  background-color: #101113;
+  background-image:
+    linear-gradient(90deg, #10111370 0%, #1011134d 31%, #10111312 51%, transparent 66%),
+    linear-gradient(0deg, #10111380 0%, transparent 15%),
+    url('/images/hero-rabio-selected.png');
+  background-size: 100% 100%, 100% 100%, cover;
+  background-position: center, center, center top;
+  background-repeat: no-repeat;
+}
+
+.site .home-hero .hero-grid {
+  min-height: 680px;
+}
+
+/* Keep the baseline readable over the floor reflection without dimming the sculpture. */
+.site .home-hero .hero-baseline {
+  position: relative;
+}
+
+@media (min-width: 1700px) {
+  .site .home-hero .hero-grid { min-height: 760px; }
+}
+
+@media (min-width: 801px) and (max-width: 1100px) {
+  .site .home-hero .hero-grid { min-height: 590px; }
+}
+
+@media (max-width: 800px) {
+  .site .home-hero {
+    --hero-art-height: 58%;
+    --hero-art-bottom: 35px;
+    background-image:
+      linear-gradient(180deg, #101113 0%, #101113 calc(100% - var(--hero-art-height) - var(--hero-art-bottom)), transparent calc(100% - var(--hero-art-height) - var(--hero-art-bottom) + 80px)),
+      linear-gradient(0deg, #101113e6 0%, #10111330 12%, transparent 26%),
+      url('/images/hero-rabio-selected.png');
+    background-size: 100% 100%, 100% 100%, auto var(--hero-art-height);
+    background-position: center, center, 77% calc(100% - var(--hero-art-bottom));
+  }
+
+  .site .home-hero .hero-grid { min-height: 930px; align-items: start; }
+}
+
+@media (max-width: 480px) {
+  .site .home-hero {
+    --hero-art-height: 54%;
+    --hero-art-bottom: 38px;
+  }
+
+  .site .home-hero .hero-grid { min-height: 820px; }
+}
+
+@media (max-width: 350px) {
+  .site .home-hero { --hero-art-height: 50%; }
+  .site .home-hero .hero-grid { min-height: 900px; }
+}

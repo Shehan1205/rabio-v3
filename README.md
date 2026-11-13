@@ -1,44 +1,79 @@
-# Rabio Software Solutions V3
+# Rabio V3 — Dark + Light Editorial
 
-Visual-review version on `feature/rabio-v3-redesign`. React, TypeScript, Vite, and GSAP; no external font requests or WebGL. The latest pass changes only the cinematic intro.
+A responsive React + TypeScript + Vite website for Rabio Software Solutions. This homepage was designed directly in the codebase from the supplied brief. No Figma connection or design export was used for this pass.
 
-## Run and verify
+## Local development
 
 ```sh
+npm install
 npm run dev -- --host 127.0.0.1
-npm run build
 npm run lint
+npm run build
+npm run preview
 ```
 
-Open the URL printed by Vite. Production output is in `dist/`.
+Vite prints the local preview URL. Production assets are emitted to `dist/`. Nothing is committed, pushed, or deployed by these commands.
 
-## Review this version
+## Homepage and components
 
-- Intro: violet and cyan trails enter from the screen edges and continue into source-traced SVG rabbit contours. Matching stroke masks reveal the original artwork progressively during the drawing; the logo image never fades in. The RABIO SOFTWARE SOLUTIONS wordmark follows. The homepage appears after approximately 7.35 seconds, including the exit fade.
-- Skip intro or press Escape to continue early. Replay intro is at the bottom of the hero. Playback preserves the current scroll position and returns keyboard focus to its trigger.
-- The introduction locks body scrolling and makes the homepage inert. Automatic playback runs once per tab session using `sessionStorage` key `rabio:v3:intro-seen`. When storage is unavailable, the intro remains usable but cannot remember playback across reloads.
-- With `prefers-reduced-motion: reduce`, a static brand composition replaces the animation. Continue and Escape work immediately; automatic continuation follows after 1.8 seconds. Hover movement and smooth scrolling are also disabled.
-- Review the responsive navigation, services, Release Zoon preview, studio section, and inquiry links. The mobile menu supports Escape and restores focus to its toggle.
-- Project inquiries open an email draft to the public address verified in V2's `src/site-contact.ts`. Sending requires the visitor's configured email application; there is no form backend in this version.
-- Release Zoon OMS is explicitly in development. Its HTML/CSS illustration is an interface concept, not a working application or a representation of customer data.
+- `src/App.tsx`: route composition and the existing intro lifecycle. Homepage at `/`, Services at `/services`, About at `/about`, and a recovery view for unmatched paths.
+- `src/components/Navbar.tsx`: sticky branding, active section underline, accessible mobile disclosure, outside-click/Escape dismissal, and focus restoration.
+- `Hero.tsx`, `HeroPolish.css`, and `HeroBackground.css`: the approved editorial hero and full-section `public/images/hero-rabio-selected.png` background. These files and the image remain unchanged during this refinement.
+- `ServicesSection.tsx`: exactly three editorial rows linking to `/services#web-applications`, `/services#mobile-applications`, and `/services#business-systems`.
+- `src/pages/ServicesPage.tsx` and `src/hooks/useServiceAnchor.ts`: functional service anchor destinations. Positioning waits for local fonts and page load, handles hash changes, and cancels stale work when users move quickly between categories.
+- `ProductsSection.tsx`, `ProductCarousel.tsx`, `ProductInterface.tsx`, and `StorefrontConcept.tsx`: Release Zoon OMS and the requested Release Zoon E-commerce concept, with interactive interface studies and product-specific WhatsApp inquiries.
+- `ProcessSection.tsx`: Discover, Design, Develop, Deliver, plus a concise studio introduction.
+- `ContactSection.tsx`: scroll-reactive outlined CONTACT composition, verified WhatsApp/email/telephone links, and a compact footer adapted from V2's navigation patterns. No unverified social links.
+- `ContactOptions.tsx`: native modal contact choices with keyboard focus containment, Escape dismissal, scroll restoration, and return focus.
+- `src/pages/AboutPage.tsx`, `TeamLanyards.tsx`, and `src/team-data.ts`: four verified V2 team members, optimized local portraits, keyboard card turning, and restrained drag-driven spring motion. No animation loop runs while settled.
+- `src/contact.ts`: centralized contact details verified against V2's `src/site-contact.ts`.
+- `src/hooks/useSiteMotion.ts`: shared IntersectionObserver for one-time section reveals, with listener cleanup and reduced-motion support.
+- `src/site-data.ts`: typed service and product content, inquiry address, and future genuine product entries.
 
-## Integration boundaries
+## Visual system
 
-| Existing interaction | Boundary in `src/App.tsx` | Next integration step |
-| --- | --- | --- |
-| Services Carousel | `ServicesSection`, `data-integration="services-carousel"` | Replace the service list while preserving `#services`, its heading, and a keyboard-accessible static fallback. |
-| Team Lanyards | `#studio`, `data-integration="team-lanyards"` | Add the actual team interaction beneath the studio introduction using verified team content. |
-| Technology Stack | `data-integration="technology-stack"` | Extend this area with the existing stack interaction and an accessible text equivalent. |
+The approved charcoal, warm off-white, violet, and cyan tokens remain in `src/index.css`. `src/Homepage.css` contains responsive homepage and Services-page styles, scoped to `.site`. Existing `src/App.css` remains loaded to preserve the approved intro's shared styles.
 
-The visual foundations are in `src/index.css`: ink, paper, violet, cyan, rules, gutters, section spacing, and easing. Page and intro styles are in `src/App.css`. The exact supplied `public/brand/rabio-logo.png` is used with its aspect ratio preserved; no emblem recreation, recoloring, or distortion.
+`src/Refinements.css` layers the service-row, product, contact, Services-page, and About-page refinements without changing the approved hero or navbar styling. Navigation component changes are functional: About routes to its own page, and Process no longer activates About.
 
-The new formation is isolated in `src/BrandIntro.tsx` and `src/BrandIntro.css`. Its SVG contour data lives in `src/rabio-geometry.ts`, generated reproducibly with `node scripts/trace-rabio-logo.mjs`. Geometry uses the original 1254 × 1254 pixel coordinates, with 1.15px polyline simplification after 3 × 3 cleanup of isolated alpha noise. The original PNG is unchanged. GSAP draws the outlines and matching masks on one scoped timeline; no opacity tween targets the original image. Browser coverage checks verify a partial reveal during drawing and more than 99.99% source-alpha coverage at completion. Homepage markup, layout, and color tokens are unchanged in the intro revision.
+`src/HomepageTypography.css` self-hosts four Latin WOFF2 font files through the installed Fontsource packages:
 
-## Verification recorded for this pass
+| Role | Typeface |
+| --- | --- |
+| Main headings | Plus Jakarta Sans |
+| Italic accents | Instrument Serif Italic |
+| Body, navigation, buttons | Inter |
+| Technical labels | JetBrains Mono |
 
-- Production build and ESLint.
-- Headless Microsoft Edge: automatic completion, session reload, replay, Skip, Escape, inert background, scroll lock, focus restoration, reduced-motion fallback, mobile menu, valid section anchors, and absence of runtime exceptions.
-- Horizontal overflow checked at 320, 390, 768, 1024, and 1440 pixels.
-- Desktop and mobile screenshots inspected. Review artifacts live in ignored `artifacts.local/`; local QA helpers are ignored as `*.local.mjs`.
+Font loading uses `font-display: swap`. Font licenses are included in `public/licenses/` and copied into production output. Icons use the installed Lucide React package.
 
-V2 was inspected read-only for its intro approach, service descriptions, and public contact information. No legacy files were changed. No commit, push, or deployment is part of this review pass. Existing carousel, lanyard, and stack interactions are reserved for the next approved iteration.
+## Approved intro protection
+
+This homepage pass does not modify `src/BrandIntro.tsx`, `src/BrandIntro.css`, or `src/rabio-geometry.ts`. Their SHA-256 hashes are checked against the start-of-task values during browser QA. The authentic `public/brand/rabio-logo.png` is unchanged. Intro timing, light formation, Skip, Replay, scroll lock, session storage, and reduced-motion behavior remain in the approved implementation. Homepage typography and animation styles are scoped away from the intro.
+
+## Product interaction and content boundaries
+
+Release Zoon OMS is explicitly **in development**. Workflow stages describe the intended product experience; the interface is labeled as a concept. Release Zoon E-commerce is the clothing-store concept requested in the refinement brief. Its source, completed functionality, and production status remain unverified and are labeled accordingly. No customer data, prices, financial amounts, order counts, or performance statistics appear.
+
+The typed carousel supports two slides, pointer drag/touch swipe, arrow keys/Home/End, pagination, resize alignment, and reduced-motion scrolling. Inactive slides are inert. Planned workflow and illustrative garment controls remain interactive and accessible by keyboard.
+
+Add additional slides only when genuine product content is available. Do not duplicate Release Zoon as filler.
+
+## V2 reference provenance
+
+`E:\Rabio ss v2` was inspected read-only. Contact details come from `src/site-contact.ts`; names, Full Stack Engineer roles, and portrait mapping come from `src/about-data.ts`. Optimized JPEG derivatives in `public/team/` were created from V2's `references/team/member-01.png` through `member-04.png` (about 202 KB combined). Original files were not modified.
+
+The hanging-card/flip idea and footer navigation grouping were adapted to V3. The old Three.js physics engine and outdated dependencies were not imported. The new card motion uses a small, cleanup-safe spring calculation and CSS transforms with a static reduced-motion fallback.
+
+## Verification and review
+
+Browser QA uses installed headless Microsoft Edge without an added testing dependency. The refinement pass checks home, Services, and About at 320, 375, 768, 1024, and 1440 pixels; carousel arrows/pagination/keyboard/mouse/touch; card controls; service deep links and history; mobile menu; contact dialog; protected intro controls; reduced motion; runtime errors; and failed asset requests. Exact outcomes and limits are recorded in `docs/refinement-qa.md`.
+
+Local QA helpers use the ignored `*.local.mjs` suffix. Latest review screenshots are in ignored `artifacts.local/`, including `refined-home-1440.png`, `refined-home-375.png`, `refined-about-1440.png`, and `refined-services-1440.png`.
+
+## Deployment requirements and limits
+
+- Configure the eventual static host to serve `index.html` for routes such as `/services` and `/about`. Vite dev/preview already provides this SPA fallback. The deployment host has not been selected or configured.
+- WhatsApp links use `94760604398`; email drafts use `rabiosoftwaresolutionofficial@gmail.com`; call links use `tel:+94760604398`. These match V2 configuration. External message delivery and call connectivity were not tested; there is no contact-form backend.
+- Both product interfaces are presentation concepts. E-commerce source/screenshots are needed before making production or completed-feature claims. Services detail pages remain intentionally simple.
+- Final visual review is required before a subsequent design iteration or publication.
