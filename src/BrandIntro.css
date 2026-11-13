@@ -1,0 +1,74 @@
+/* Intro-only overrides. Homepage tokens, layout and colors stay untouched. */
+.intro-formation .intro-identity {
+  width: min(82vw, 410px);
+}
+
+.formation-emblem {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 53svh;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.formation-original {
+  opacity: 1;
+}
+
+.formation-glow {
+  filter: blur(5px);
+}
+
+.formation-entries {
+  filter: drop-shadow(0 0 9px #9376d0);
+}
+
+.intro-formation .intro-wordmark {
+  margin-top: 12px;
+  font-size: clamp(38px, 4.6vw, 62px);
+  overflow: hidden;
+}
+
+.intro-formation .intro-wordmark span,
+.intro-formation .intro-subtitle,
+.intro-formation .intro-progress {
+  animation: none;
+}
+
+.intro-formation .intro-wordmark span,
+.intro-formation .intro-subtitle {
+  opacity: 0;
+}
+
+.intro-formation .intro-progress {
+  transform: scaleX(0);
+}
+
+.intro-formation.intro--reduced .intro-wordmark span,
+.intro-formation.intro--reduced .intro-subtitle {
+  opacity: 1;
+}
+
+@media (max-width: 700px) {
+  .intro-formation .intro-identity {
+    width: min(80vw, 330px);
+  }
+  .intro-formation .intro-wordmark {
+    font-size: 43px;
+  }
+}
+
+@media (max-height: 500px) {
+  .intro-formation .intro-identity {
+    width: min(50vh, 210px);
+  }
+  .intro-formation .intro-wordmark {
+    font-size: 30px;
+    margin-top: 2px;
+  }
+  .intro-formation .intro-subtitle {
+    margin-top: 6px;
+    font-size: 7px;
+  }
+}
