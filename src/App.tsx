@@ -57,7 +57,7 @@ function App() {
       <Navbar servicesPage={servicesPage} aboutPage={aboutPage} ready={!intro} />
       <main id="main" tabIndex={-1}>
         {homePage ? <>
-          <Hero ready={!intro} reduced={reduced} inquiryRef={inquiryRef} replayRef={replayRef} replay={() => { replaying.current = true; setIntro(true) }} />
+          <Hero ready={!intro} reduced={reduced} inquiryRef={inquiryRef} />
           <ServicesSection />
           <ProductsSection reduced={reduced} />
           <ProcessSection />
